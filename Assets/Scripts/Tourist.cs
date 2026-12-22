@@ -15,17 +15,23 @@ public class Tourist : MonoBehaviour
     public float hitPenalty = 10f;
     public float wanderSpeed = 2f;
     public float calmDownTime = 15f;
+    public AudioClip nervousSound;
+    public AudioClip fleeSound;
 
+    private AudioSource audioSource;
     private NoiseMaker lastSource;
     private float calmTime = 0f;
     private float nextScareTime = 0f;
     private NavMeshAgent agent;
     private int index = 0;
+    private Animator animator;
 
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         agent = GetComponent<NavMeshAgent>();
         GoToCurrentPoint();
+        animator = GetComponentInChildren<Animator>();
     }
 
     void Update()
@@ -40,6 +46,7 @@ public class Tourist : MonoBehaviour
         {
             Patrol();
         }
+        animator.SetFloat("Speed", agent.velocity.magnitude);
     }
 
     public void HearNoise(NoiseMaker source)
@@ -57,12 +64,14 @@ public class Tourist : MonoBehaviour
             state = TouristState.Nervous;
             agent.speed = nervousSpeed;
             calmTime = Time.time + calmDownTime;
+            audioSource.PlayOneShot(nervousSound);
         }
         else
         {
             state = TouristState.Fleeing;
             agent.speed = fleeSpeed;
             agent.SetDestination(exitPoint.position);
+            audioSource.PlayOneShot(fleeSound);
         }
     }
 

@@ -5,6 +5,13 @@ public class NoiseMaker : MonoBehaviour
     public float noiseRadius = 5f;
     public float minImpactSpeed = 3f;
     public LayerMask wallLayer;
+    public AudioClip impactSound;
+    private AudioSource audioSource;    
+
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
 
     void OnCollisionEnter(Collision collision)
     {
@@ -16,6 +23,7 @@ public class NoiseMaker : MonoBehaviour
         }
 
         Debug.Log(gameObject.name + " hit " + collision.gameObject.name + " at speed " + impactSpeed);
+        audioSource.PlayOneShot(impactSound);
         MakeNoise();
     }
 

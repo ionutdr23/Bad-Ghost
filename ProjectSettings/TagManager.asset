@@ -6,6 +6,7 @@ TagManager:
   tags:
   - canPickUp
   - Tourist
+  - Wall
   layers:
   - Default
   - TransparentFX
@@ -13,9 +14,9 @@ TagManager:
   - holdLayer
   - Water
   - UI
+  - Wall
   - 
-  - 
-  - 
+  - Character Preview
   - 
   - 
   - 
