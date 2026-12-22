@@ -12,6 +12,7 @@ public class PickUpScript : MonoBehaviour
     private float rotationSensitivity = 1f; //how fast/slow the object is rotated in relation to mouse movement
     private GameObject heldObj; //object which we pick up
     private Rigidbody heldObjRb; //rigidbody of object we pick up
+    private PlayerMovement playerMovement;
     private bool canDrop = true; //this is needed so we don't throw/drop object when rotating the object
     private int LayerNumber; //layer index
 
@@ -22,7 +23,7 @@ public class PickUpScript : MonoBehaviour
     void Start()
     {
         LayerNumber = LayerMask.NameToLayer("holdLayer"); //if your holdLayer is named differently make sure to change this ""
-
+        playerMovement = player.GetComponent<PlayerMovement>();
         //mouseLookScript = player.GetComponent<MouseLookScript>();
     }
     void Update()
@@ -96,6 +97,7 @@ public class PickUpScript : MonoBehaviour
         if (Input.GetKey(KeyCode.R))//hold R key to rotate, change this to whatever key you want
         {
             canDrop = false; //make sure throwing can't occur during rotating
+            playerMovement.canLook = false;
 
             //disable player being able to look around
             //mouseLookScript.verticalSensitivity = 0f;
@@ -113,6 +115,7 @@ public class PickUpScript : MonoBehaviour
             //mouseLookScript.verticalSensitivity = originalvalue;
             //mouseLookScript.lateralSensitivity = originalvalue;
             canDrop = true;
+            playerMovement.canLook = true;
         }
     }
     void ThrowObject()

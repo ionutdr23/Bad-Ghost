@@ -6,6 +6,7 @@ public class PlayerMovement : MonoBehaviour
     public float mouseSensitivity = 2f;
     public float gravity = -9.81f;
     public Transform playerCamera;
+    public bool canLook = true;
 
     private CharacterController controller;
     private float verticalRotation = 0f;
@@ -19,7 +20,9 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        Look();
+        if (canLook) {
+            Look();
+        }
         Move();
     }
 
