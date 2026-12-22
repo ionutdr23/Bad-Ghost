@@ -51,6 +51,11 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void LoseTime(float seconds)
+    {
+        timeLeft -= seconds;
+    }
+
     void UpdateCounter()
     {
         counterText.text = "Tourists: " + touristsLeft;

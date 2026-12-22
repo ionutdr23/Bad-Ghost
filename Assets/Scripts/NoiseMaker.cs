@@ -4,6 +4,7 @@ public class NoiseMaker : MonoBehaviour
 {
     public float noiseRadius = 5f;
     public float minImpactSpeed = 3f;
+    public LayerMask wallLayer;
 
     void OnCollisionEnter(Collision collision)
     {
@@ -27,7 +28,11 @@ public class NoiseMaker : MonoBehaviour
             Tourist tourist = hit.GetComponent<Tourist>();
             if (tourist != null)
             {
-                tourist.HearNoise();
+                bool blocked = Physics.Linecast(transform.position, hit.transform.position, wallLayer);
+                if (!blocked)
+                {
+                    tourist.HearNoise(this);
+                }
             }
         }
     }

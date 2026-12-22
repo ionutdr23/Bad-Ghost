@@ -6,15 +6,19 @@ public enum TouristState { Wandering, Nervous, Fleeing }
 public class Tourist : MonoBehaviour
 {
     public Transform[] points;
-
     public Transform exitPoint;
     public float nervousSpeed = 3.5f;
     public float fleeSpeed = 5f;
     public float scareCooldown = 2f;
     public TouristState state = TouristState.Wandering;
+    public GameManager gameManager;
+    public float hitPenalty = 10f;
+    public float wanderSpeed = 2f;
+    public float calmDownTime = 15f;
 
+    private NoiseMaker lastSource;
+    private float calmTime = 0f;
     private float nextScareTime = 0f;
-
     private NavMeshAgent agent;
     private int index = 0;
 
@@ -26,9 +30,39 @@ public class Tourist : MonoBehaviour
 
     void Update()
     {
+        if (state == TouristState.Nervous && Time.time >= calmTime)
+        {
+            state = TouristState.Wandering;
+            agent.speed = wanderSpeed;
+        }
+
         if (state != TouristState.Fleeing)
         {
             Patrol();
+        }
+    }
+
+    public void HearNoise(NoiseMaker source)
+    {
+        if (state == TouristState.Fleeing || Time.time < nextScareTime || source == lastSource)
+        {
+            return;
+        }
+
+        nextScareTime = Time.time + scareCooldown;
+        lastSource = source;
+
+        if (state == TouristState.Wandering)
+        {
+            state = TouristState.Nervous;
+            agent.speed = nervousSpeed;
+            calmTime = Time.time + calmDownTime;
+        }
+        else
+        {
+            state = TouristState.Fleeing;
+            agent.speed = fleeSpeed;
+            agent.SetDestination(exitPoint.position);
         }
     }
 
@@ -54,25 +88,14 @@ public class Tourist : MonoBehaviour
         }
     }
 
-    public void HearNoise()
+    void OnCollisionEnter(Collision collision)
     {
-        if (state == TouristState.Fleeing || Time.time < nextScareTime)
-        {
-            return;
-        }
+        bool isThrowable = collision.gameObject.CompareTag("canPickUp");
+        bool isFastHit = collision.relativeVelocity.magnitude >= 3f;
 
-        nextScareTime = Time.time + scareCooldown;
-
-        if (state == TouristState.Wandering)
+        if (isThrowable && isFastHit)
         {
-            state = TouristState.Nervous;
-            agent.speed = nervousSpeed;
-        }
-        else
-        {
-            state = TouristState.Fleeing;
-            agent.speed = fleeSpeed;
-            agent.SetDestination(exitPoint.position);
+            gameManager.LoseTime(hitPenalty);
         }
     }
 }
