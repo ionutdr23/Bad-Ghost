@@ -1243,6 +1243,7 @@ GameObject:
   - component: {fileID: 748841920}
   - component: {fileID: 748841919}
   - component: {fileID: 748841918}
+  - component: {fileID: 748841923}
   m_Layer: 0
   m_Name: TestCube
   m_TagString: canPickUp
@@ -1370,6 +1371,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &748841923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 748841917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24ac027532bdf7bc5b60c673ac705a32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NoiseMaker
+  noiseRadius: 5
+  minImpactSpeed: 3
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1889,6 +1904,7 @@ MonoBehaviour:
   mouseSensitivity: 2
   gravity: -9.81
   playerCamera: {fileID: 330585546}
+  canLook: 1
 --- !u!1 &1003140864
 GameObject:
   m_ObjectHideFlags: 0
