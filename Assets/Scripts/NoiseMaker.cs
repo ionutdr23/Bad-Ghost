@@ -6,6 +6,8 @@ public class NoiseMaker : MonoBehaviour
     public float minImpactSpeed = 3f;
     public LayerMask wallLayer;
     public AudioClip impactSound;
+    public ParticleSystem impactEffect;
+
     private AudioSource audioSource;    
 
     void Start()
@@ -24,6 +26,7 @@ public class NoiseMaker : MonoBehaviour
 
         Debug.Log(gameObject.name + " hit " + collision.gameObject.name + " at speed " + impactSpeed);
         audioSource.PlayOneShot(impactSound);
+        Instantiate(impactEffect, collision.GetContact(0).point, Quaternion.identity);
         MakeNoise();
     }
 

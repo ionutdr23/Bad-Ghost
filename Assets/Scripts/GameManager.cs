@@ -10,6 +10,8 @@ public class GameManager : MonoBehaviour
     public TMP_Text resultText;
     public GameObject resultPanel;
     public PlayerMovement playerMovement;
+    public TMP_Text penaltyText;
+    public GameObject startPanel;
 
     private int touristsLeft;
     private bool gameOver = false;
@@ -19,6 +21,12 @@ public class GameManager : MonoBehaviour
         touristsLeft = GameObject.FindGameObjectsWithTag("Tourist").Length;
         resultPanel.SetActive(false);
         UpdateCounter();
+        penaltyText.gameObject.SetActive(false);
+        startPanel.SetActive(true);
+        playerMovement.enabled = false;
+        Time.timeScale = 0f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     void Update()
@@ -40,6 +48,15 @@ public class GameManager : MonoBehaviour
         timerText.text = minutes + ":" + seconds.ToString("00");
     }
 
+    public void StartGame()
+    {
+        startPanel.SetActive(false);
+        playerMovement.enabled = true;
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
     public void TouristLeft()
     {
         touristsLeft--;
@@ -54,6 +71,16 @@ public class GameManager : MonoBehaviour
     public void LoseTime(float seconds)
     {
         timeLeft -= seconds;
+        penaltyText.text = "-" + seconds + " seconds!";
+        penaltyText.gameObject.SetActive(true);
+
+        CancelInvoke("HidePenalty");
+        Invoke("HidePenalty", 1.5f);
+    }
+
+    void HidePenalty()
+    {
+        penaltyText.gameObject.SetActive(false);
     }
 
     void UpdateCounter()
