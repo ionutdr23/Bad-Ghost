@@ -15,6 +15,21 @@ public class NoiseMaker : MonoBehaviour
         }
 
         Debug.Log(gameObject.name + " hit " + collision.gameObject.name + " at speed " + impactSpeed);
+        MakeNoise();
+    }
+
+    void MakeNoise()
+    {
+        Collider[] hits = Physics.OverlapSphere(transform.position, noiseRadius);
+
+        foreach (Collider hit in hits)
+        {
+            Tourist tourist = hit.GetComponent<Tourist>();
+            if (tourist != null)
+            {
+                tourist.HearNoise();
+            }
+        }
     }
 
     void OnDrawGizmosSelected()

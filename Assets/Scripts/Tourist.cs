@@ -1,9 +1,19 @@
 using UnityEngine;
 using UnityEngine.AI;
 
+public enum TouristState { Wandering, Nervous, Fleeing }
+
 public class Tourist : MonoBehaviour
 {
     public Transform[] points;
+
+    public Transform exitPoint;
+    public float nervousSpeed = 3.5f;
+    public float fleeSpeed = 5f;
+    public float scareCooldown = 2f;
+    public TouristState state = TouristState.Wandering;
+
+    private float nextScareTime = 0f;
 
     private NavMeshAgent agent;
     private int index = 0;
@@ -16,7 +26,10 @@ public class Tourist : MonoBehaviour
 
     void Update()
     {
-        Patrol();
+        if (state != TouristState.Fleeing)
+        {
+            Patrol();
+        }
     }
 
     void Patrol()
@@ -38,6 +51,28 @@ public class Tourist : MonoBehaviour
         if (points.Length > 0)
         {
             agent.SetDestination(points[index].position);
+        }
+    }
+
+    public void HearNoise()
+    {
+        if (state == TouristState.Fleeing || Time.time < nextScareTime)
+        {
+            return;
+        }
+
+        nextScareTime = Time.time + scareCooldown;
+
+        if (state == TouristState.Wandering)
+        {
+            state = TouristState.Nervous;
+            agent.speed = nervousSpeed;
+        }
+        else
+        {
+            state = TouristState.Fleeing;
+            agent.speed = fleeSpeed;
+            agent.SetDestination(exitPoint.position);
         }
     }
 }
