@@ -116,3 +116,7 @@ InitTestScene*.unity*
 # Asset Store packs, see README
 /Assets/ThirdParty/
 /Assets/ThirdParty.meta
+
+# Asset Store packs, see README
+/Assets/ThirdParty/
+/Assets/ThirdParty.meta
